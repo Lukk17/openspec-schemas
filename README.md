@@ -38,7 +38,7 @@ Every schema ships as a self-contained folder with a `schema.yaml`, a `README.md
 | --- | --- | --- |
 | [Node.js](https://nodejs.org/) | 20.x | Runs the OpenSpec CLI; CI runs on Node 20. |
 | [OpenSpec CLI](https://github.com/Fission-AI/OpenSpec) | 1.3.x | Drives proposals, applies, archives. Install with `npm install --global @fission-ai/openspec@latest`. |
-| Git | any recent | Schema install is `git clone --depth 1 + cp -r`; tags pin a release. |
+| Git | any recent | Schema install is a `git fetch` plus a `git checkout` of one directory. Tags pin a release. |
 
 Some schemas (notably [e2e-runbooks](./openspec/schemas/e2e-runbooks/)) work best when paired with the matching skill
 and subagent in [Lukk17/agent-standards](https://github.com/Lukk17/agent-standards). See each schema's own README for

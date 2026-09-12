@@ -33,6 +33,8 @@ workflow, rename `## [Unreleased]` to `## [vX.Y.Z] - YYYY-MM-DD` and open a fres
 - `e2e-runbooks`: two further paths that were wrong relative to the file holding them. The runs-directory README told
   the reader to promote records into `runs/<YYYY-MM>/` from inside `e2e/testing/runs/` itself, and the CI sketch in
   `INTEGRATION.md` named a bare `runs/` from a loop that runs at the project root.
+- README: the Git row of the prerequisites table still described the install as `git clone --depth 1 + cp -r`, which
+  the two-command `git fetch` plus `git checkout` rewrite replaced. It now matches the Install section below it.
 
 ## [v0.1.0] - 2026-05-28
 
