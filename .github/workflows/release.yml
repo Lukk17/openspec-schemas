@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version — semver, leading v optional (e.g. 0.1.0)"
+        description: "Release version: semver, leading v optional (e.g. 0.1.0)"
         required: true
         type: string
 
@@ -90,7 +90,7 @@ jobs:
       # are the curated prose the maintainer wrote, not GitHub's mechanical
       # commit-title list. Tries (in order): "## [vX.Y.Z]", "## [X.Y.Z]",
       # then "## [Unreleased]". Fails the release if the chosen section has
-      # no body — that catches the "forgot to write a changelog entry" case.
+      # no body, which catches the "forgot to write a changelog entry" case.
       - name: Extract release notes from CHANGELOG.md
         env:
           VERSION_BARE: ${{ inputs.version }}
@@ -101,7 +101,7 @@ jobs:
             echo "::error::CHANGELOG.md not found at repo root"
             exit 1
           fi
-          # Prefix-match so headings can carry a trailing date — e.g. the
+          # Prefix-match so headings can carry a trailing date, e.g. the
           # CHANGELOG heading "## [v0.1.0] - 2026-05-28" matches lookup
           # "## [v0.1.0]" (the character after the prefix must be space or
           # EOL, so "## [v0.1.0-rc1]" does NOT match "## [v0.1.0]").

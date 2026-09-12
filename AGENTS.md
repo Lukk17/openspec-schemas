@@ -206,7 +206,7 @@ slash commands (e.g. `openspec new change`, `openspec instructions`, `openspec a
 
 The first schema, `e2e-runbooks`, operationalises capability-level end-to-end testing: each capability gets an
 immutable spec, an immutable tasks template, and one timestamped run record per execution. Assertions are observable
-behaviour only (HTTP status, response body, persisted state — never log substrings). Each run records start/end UTC,
+behaviour only (HTTP status, response body, persisted state, never log substrings). Each run records start/end UTC,
 duration, and best-estimate LLM token consumption. The schema ships alongside a methodology skill
 (`.agents/skills/e2e-runbooks/`) in [`agent-standards`](https://github.com/Lukk17/agent-standards); a runner subagent
 (`.claude/agents/e2e-runner.md`, `.opencode/agents/e2e-runner.md`) is planned but not yet released. Skill and schema
@@ -261,7 +261,7 @@ The repo itself contains no runtime code, no application tests. It ships:
   - Schemas must not depend on each other. Each is independently installable.
   - Skill-side methodology (in `agent-standards`) is the source of truth for *why*. Schema templates are the source
     of truth for *what files exist and in what order*. The subagent (in `agent-standards`) is the source of truth for
-    *runner behaviour at execution time*. Drift across the three is the most likely defect class — update all three
+    *runner behaviour at execution time*. Drift across the three is the most likely defect class: update all three
     together.
 - **Agent tooling**: this repo imports `agent-standards` (see [docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md)) so the
   authoring agent gets the same skills, subagents, and conventions used in consumer projects. That keeps the schema

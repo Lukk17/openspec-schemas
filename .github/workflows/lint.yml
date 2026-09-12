@@ -18,7 +18,7 @@ jobs:
     name: markdownlint
     runs-on: ubuntu-latest
     steps:
-      # Anonymous checkout of the public repo — no GITHUB_TOKEN (least privilege).
+      # Anonymous checkout of the public repo, no GITHUB_TOKEN (least privilege).
       - name: Checkout (anonymous)
         env:
           REPO: ${{ github.repository }}
@@ -52,7 +52,7 @@ jobs:
     name: lychee link check
     runs-on: ubuntu-latest
     steps:
-      # Anonymous checkout of the public repo — no GITHUB_TOKEN (least privilege).
+      # Anonymous checkout of the public repo, no GITHUB_TOKEN (least privilege).
       - name: Checkout (anonymous)
         env:
           REPO: ${{ github.repository }}

@@ -15,6 +15,10 @@ workflow, rename `## [Unreleased]` to `## [vX.Y.Z] - YYYY-MM-DD` and open a fres
   are named by category (databases, object stores, vector stores, caches) instead of by vendor. The lists were always
   illustrative, and the README now uses the same "backing services" phrasing that `schema.yaml`, `proposal.md` and
   `test-spec.md` already used, so a reader cannot mistake one project's stack for a requirement of the schema.
+- Formatting pass across everything this repo authors, matching the one the top-level README already had: no em dash
+  or en dash anywhere, no bold or italic in the schema docs, the scaffold READMEs and the templates, and plain link
+  text instead of backticked link text. The generated `.agents/`, `.claude/`, `.opencode/`, `.codex/` and `.kilocode/`
+  trees and the two imported `docs/` pages are left alone, because they are overwritten on the next import.
 
 ### Fixed
 
@@ -36,19 +40,19 @@ workflow, rename `## [Unreleased]` to `## [vX.Y.Z] - YYYY-MM-DD` and open a fres
 
 - `e2e-runbooks` schema: artifact pipeline of **proposal → test-spec → tasks-template → run**. Each capability test
   gets an immutable spec, an immutable tasks template, and one timestamped run record per execution. Assertions are
-  behaviour-only (HTTP status, response body content, persisted state in backing services) — never log substrings.
+  behaviour-only (HTTP status, response body content, persisted state in backing services), never log substrings.
 - One-time scaffold step that creates the consumer project's `e2e/` directory tree on the first proposal in a
   project, and appends a `.gitignore` snippet so run records stay local while their `README.md` stays tracked.
 - Dual-write of every artifact into both the OpenSpec change directory (audit trail) and the `e2e/testing/` working
   tree (the asset future runs consume).
 - `Concurrency` section in proposal and test-spec templates with three fields: `Mutates:` (resources the test writes
   to, deletes from, or invalidates), `Conflicts with:` (other tests this one cannot run alongside even when
-  `Mutates:` lists do not overlap), `Serial:` (literal `true` or `false` — `true` means the test must run alone).
+  `Mutates:` lists do not overlap), `Serial:` (literal `true` or `false`: `true` means the test must run alone).
 - `INTEGRATION.md` sections explaining how the main agent schedules a sweep. It asks the user how many runners to
   spawn in parallel, then groups tests by what they touch so two specs with non-overlapping `Mutates:` lists can run
   at the same time, overlapping specs run one after the other, and `Serial: true` specs run alone.
 - Companion `e2e-runner` subagent in [Lukk17/agent-standards](https://github.com/Lukk17/agent-standards) at
-  `.claude/agents/e2e-runner.md` and `.opencode/agents/e2e-runner.md` — the recommended delegate for driving a
+  `.claude/agents/e2e-runner.md` and `.opencode/agents/e2e-runner.md`, the recommended delegate for driving a
   sweep. Owns the runner contract (Start/End UTC, Duration, tokens, Verdict) and the run-record dual-write into
   `e2e/testing/runs/`.
 - CI pipeline (`.github/workflows/validate.yml`) that validates every schema, round-trips a `new change` for each,

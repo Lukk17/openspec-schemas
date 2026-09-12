@@ -1,6 +1,6 @@
 # openspec-schemas
 
-_Community [OpenSpec](https://github.com/Fission-AI/OpenSpec) schemas for spec-driven AI workflows._
+Community [OpenSpec](https://github.com/Fission-AI/OpenSpec) schemas for spec-driven AI workflows.
 
 [![Validate](https://github.com/Lukk17/openspec-schemas/actions/workflows/validate.yml/badge.svg)](https://github.com/Lukk17/openspec-schemas/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/Lukk17/openspec-schemas?sort=semver)](https://github.com/Lukk17/openspec-schemas/releases)

@@ -1,7 +1,7 @@
 # End-to-end capability tests
 
 Manual / AI-runnable e2e suite for this project. Each test exercises one capability end-to-end against a live stack
-and asserts only **observable behaviour**: HTTP status codes, response body content, persisted state in backing
+and asserts only observable behaviour: HTTP status codes, response body content, persisted state in backing
 services (databases, object stores, vector stores, caches). Logs are diagnostic, not pass criteria.
 
 ## What's here

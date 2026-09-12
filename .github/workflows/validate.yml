@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Anonymous checkout of the public repo — no GITHUB_TOKEN. This job only
+      # Anonymous checkout of the public repo, no GITHUB_TOKEN. This job only
       # reads files; actions/checkout requires a token, so we fetch directly.
       - name: Checkout (anonymous)
         env:
