@@ -11,6 +11,10 @@ workflow, rename `## [Unreleased]` to `## [vX.Y.Z] - YYYY-MM-DD` and open a fres
 
 - README: shortened the intro, added status badges and a docs map, removed em-dashes, and promoted section headings to
   `###` with horizontal-rule dividers per the project markdown standard.
+- `e2e-runbooks`: the example backing stores in the schema README and in the proposal template's setup cost classes
+  are named by category (databases, object stores, vector stores, caches) instead of by vendor. The lists were always
+  illustrative, and the README now uses the same "backing services" phrasing that `schema.yaml`, `proposal.md` and
+  `test-spec.md` already used, so a reader cannot mistake one project's stack for a requirement of the schema.
 
 ### Fixed
 

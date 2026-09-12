@@ -8,8 +8,9 @@ Each capability test you add gets an **immutable spec** describing what it verif
 tasks-template** with checkboxes mirroring the spec, and one **run record** per execution. Run records carry start /
 end UTC, computed duration, and best-estimate LLM token consumption.
 
-Assertions are observable behaviour only: HTTP status codes, response body content, persisted state in MinIO / Qdrant
-/ Postgres / etc. Never log substrings; they drift across versions and aren't visible from every runner's shell.
+Assertions are observable behaviour only: HTTP status codes, response body content, persisted state in the project's
+backing services (databases, object stores, vector stores, caches). Never assert on log substrings. They drift across
+versions and aren't visible from every runner's shell.
 
 ## Artifact DAG
 

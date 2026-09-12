@@ -21,8 +21,8 @@ in the spec filename. -->
 
 - [ ] 1: No state to reset, no fixtures, hits a single endpoint or MCP tool.
 - [ ] 2: Single fixture upload OR vision-capable model OR PDF parsing.
-- [ ] 3: Single-service reset (e.g. Redis only).
-- [ ] 4: Multi-service reset (DB + Redis + Qdrant + MinIO).
+- [ ] 3: Single-service reset (e.g. the cache only).
+- [ ] 4: Multi-service reset (e.g. database + cache + object store + vector store).
 - [ ] 5: Seeded state + observation of an async background process.
 
 ## Fixtures needed
