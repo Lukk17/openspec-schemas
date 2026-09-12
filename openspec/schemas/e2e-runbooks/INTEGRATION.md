@@ -138,7 +138,7 @@ jobs:
             N="${spec##*/}"
             # Open the matching run record from the template, drive through the
             # API client, tick the boxes from CI output, commit the record
-            # under runs/.
+            # under e2e/testing/runs/.
           done
 ```
 
@@ -147,4 +147,5 @@ The runner contract is the same whether human or AI is executing. CI just automa
 ## Recording runs in git
 
 Defaults assume `e2e/testing/runs/` is gitignored — runs are ephemeral, useful as audit when reviewed, noise when
-committed. For an audit trail, commit under `runs/<YYYY-MM>/` subfolders so a sweep's records cluster together.
+committed. For an audit trail, commit under `e2e/testing/runs/<YYYY-MM>/` subfolders so a sweep's records cluster
+together.

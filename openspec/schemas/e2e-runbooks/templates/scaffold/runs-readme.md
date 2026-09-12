@@ -43,4 +43,4 @@ Group all tests from one sweep under the same timestamp; one timestamp = one ful
 ## Gitignore policy
 
 Run record files are ephemeral by default (gitignored). This README is kept tracked. Promote individual runs to a
-committed audit trail by moving them under `runs/<YYYY-MM>/` subfolders and adjusting the .gitignore exception.
+committed audit trail by moving them into `<YYYY-MM>/` subfolders here and adjusting the .gitignore exception.

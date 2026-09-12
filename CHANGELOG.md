@@ -12,6 +12,20 @@ workflow, rename `## [Unreleased]` to `## [vX.Y.Z] - YYYY-MM-DD` and open a fres
 - README: shortened the intro, added status badges and a docs map, removed em-dashes, and promoted section headings to
   `###` with horizontal-rule dividers per the project markdown standard.
 
+### Fixed
+
+- `e2e-runbooks`: the `tasks-template` spec back-link and copy path both pointed one directory too high. The template
+  lands in `e2e/testing/templates/`, so its `{N}-{capability}-test.md` link resolved inside `templates/` where no spec
+  exists, and its `runs/<UTC-timestamp>_...` copy target resolved to `e2e/testing/templates/runs/`. Both now name the
+  path from the project root. Found by diffing a consumer project's generated copies against the template behind
+  them: the generated copies had been corrected by hand, the template had not.
+- `e2e-runbooks`: `run.md` claimed the spec back-link depth was an intentional difference from `tasks-template.md`.
+  Both files land one directory below `e2e/testing/`, so both need the same `../`. That sentence is what held the
+  defect above in place, so it is corrected rather than restated.
+- `e2e-runbooks`: two further paths that were wrong relative to the file holding them. The runs-directory README told
+  the reader to promote records into `runs/<YYYY-MM>/` from inside `e2e/testing/runs/` itself, and the CI sketch in
+  `INTEGRATION.md` named a bare `runs/` from a loop that runs at the project root.
+
 ## [v0.1.0] - 2026-05-28
 
 ### Added
