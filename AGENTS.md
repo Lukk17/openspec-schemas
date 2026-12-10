@@ -25,8 +25,9 @@ Slash commands may appear as `/name` or `/name.md` in your agent's autocomplete;
 ## Subagents
 
 This project ships a catalogue of specialised subagents: narrow-scope agents the main session delegates to. Claude
-Code reads [.claude/agents/](.claude/agents/); OpenCode and Kilo Code both read [.opencode/agents/](.opencode/agents/).
-Codex CLI has no per-agent file mechanism; it sees [AGENTS.md](AGENTS.md) plus skills only.
+Code reads them from [.claude/agents/](.claude/agents/) and OpenCode from [.opencode/agents/](.opencode/agents/). Kilo
+Code reads `.kilo/agents/` and Codex CLI reads `.codex/agents/`, and this repository has neither folder, so those two
+see [AGENTS.md](AGENTS.md) plus skills only.
 
 These files are generated artifacts pulled from agent-standards. Do **not** hand-edit them; changes will be
 overwritten on the next pull. To modify a subagent permanently, edit its canonical source in the agent-standards repo
@@ -77,8 +78,8 @@ of its work, e.g. "review this diff, invoke `/security-review` and `/coding-stan
 loads those skills the same way the main session does. This is the recommended way to bias a generalist subagent
 toward a specific quality bar.
 
-**Codex CLI exception.** Codex has no per-agent file mechanism, so subagent delegation is not available there. From
-Codex, do the work in-session and lean harder on skills.
+**Codex CLI exception.** This repository ships no `.codex/agents/` folder, so the catalogue subagents are not
+available there. From Codex, do the work in-session and lean harder on skills.
 
 ---
 
@@ -107,7 +108,8 @@ must be observable behaviour only.
 All supported agents read this `AGENTS.md` from the project root and auto-discover skills from
 [.agents/skills/](.agents/skills/). Start your agent from the project root:
 
-- **Claude Code**: run `claude`. Reads [.claude/CLAUDE.md](.claude/CLAUDE.md), which imports this file.
+- **Claude Code**: run `claude`. Version 2.1.277 or newer reads `AGENTS.md` directly while the repository holds no
+  `CLAUDE.md`, so none ships here.
 - **Kilo Code**: reads `AGENTS.md` automatically. Optional `kilo.jsonc` for extra config (the template ships in
   [agent-standards](https://github.com/Lukk17/agent-standards); not used here).
 - **OpenCode**: reads `AGENTS.md` automatically. Project-scope MCP config in [opencode.json](opencode.json).
@@ -185,7 +187,7 @@ below mirrors the local development loop:
 tmp=$(mktemp -d)
 cd "$tmp" && openspec init --tools none
 mkdir -p openspec/schemas
-cp -r <path-to-this-repo>/<schema-name> openspec/schemas/
+cp -r <path-to-this-repo>/openspec/schemas/<schema-name> openspec/schemas/
 openspec schema validate <schema-name> --verbose
 openspec new change "probe-$(date +%s)" --schema <schema-name> --description "probe"
 openspec templates --schema <schema-name>
@@ -201,28 +203,32 @@ directly; non-trivial work is planned per the conversation and committed in logi
 
 `openspec-schemas` is a public collection of community [OpenSpec](https://github.com/Fission-AI/OpenSpec) custom
 schemas published by Łukasz Sarna. OpenSpec is a spec-driven workflow for AI coding agents; a *schema* is a bundle
-(`schema.yaml` plus markdown templates) that defines a custom artifact lifecycle the agent can drive via OpenSpec
-slash commands (e.g. `openspec new change`, `openspec instructions`, `openspec archive`).
+(`schema.yaml` plus markdown templates) that defines a custom artifact lifecycle the agent can drive with the OpenSpec
+command-line commands (e.g. `openspec new change`, `openspec instructions`, `openspec archive`).
 
 The first schema, `e2e-runbooks`, operationalises capability-level end-to-end testing: each capability gets an
 immutable spec, an immutable tasks template, and one timestamped run record per execution. Assertions are observable
 behaviour only (HTTP status, response body, persisted state, never log substrings). Each run records start/end UTC,
-duration, and best-estimate LLM token consumption. The schema ships alongside a methodology skill
-(`.agents/skills/e2e-runbooks/`) in [`agent-standards`](https://github.com/Lukk17/agent-standards); a runner subagent
-(`.claude/agents/e2e-runner.md`, `.opencode/agents/e2e-runner.md`) is planned but not yet released. Skill and schema
-install independently and are fully usable today; the subagent, when it lands, just automates the runner role.
+duration, and best-estimate LLM token consumption. The schema ships alongside a methodology skill, `e2e-runbooks`,
+and a runner subagent, `e2e-runner`, both in [`agent-standards`](https://github.com/Lukk17/agent-standards), and in
+Claude Code as the `e2e-runbooks` and `agent-e2e-runner` plugins. Skill and schema install independently. The
+subagent automates the runner role.
 
-Consumers install a schema by copying its folder into their own project's `openspec/schemas/<name>/` directory.
+Consumers install a schema into their own project's `openspec/schemas/<name>/` directory. The OpenSpec skills are
+installed once per machine (`openspec init --tools <ids> --scope global`, OpenSpec 2.2.0 or newer), and the
+`openspec/` folder is per project: that same command, run from the project root, creates it when it is missing.
 OpenSpec has no registry, marketplace, or `schema install <url>` CLI today (tracked in
-[Fission-AI/OpenSpec#693](https://github.com/Fission-AI/OpenSpec/issues/693)); install is a manual
-`git clone --depth 1 --branch vX.Y.Z ... && cp -r` step documented in [README.md](README.md). Pinning to a release
-tag is the only safe way to guard against upstream drift.
+[Fission-AI/OpenSpec#693](https://github.com/Fission-AI/OpenSpec/issues/693)). Install is a `git fetch` of a tag with
+no `--depth` plus a `git checkout FETCH_HEAD -- openspec/schemas/<name>`, and an upgrade first runs
+`git rm -r -q --ignore-unmatch -- openspec/schemas/<name>`, as documented in [README.md](README.md). Pinning to a
+release tag is the only safe way to guard against upstream drift.
 
 The repo itself contains no runtime code, no application tests. It ships:
 
-- One folder per schema at the repo root.
+- One folder per schema under `openspec/schemas/`.
 - A GitHub Actions pipeline ([`.github/workflows/`](.github/workflows/)) that validates every schema on PR/push,
-  round-trips a `new change` for each, runs markdownlint + lychee link-checking, and releases on `v*.*.*` tag.
+  round-trips a `new change` for each, runs markdownlint + lychee link-checking, and a manual release workflow that
+  creates the `vX.Y.Z` tag.
 - The agent-standards import in `.agents/`, `.claude/`, `.opencode/`, `.codex/`.
 
 ---
@@ -239,8 +245,10 @@ The repo itself contains no runtime code, no application tests. It ships:
   `openspec schema validate <name>` passes and `openspec new change --schema <name>` plus
   `openspec instructions <artifact> --change <id>` resolve every artifact to a sensible path inside the change
   directory.
-- **Deploy target**: GitHub public repo. Consumption is `git clone --depth 1 --branch vX.Y.Z + cp -r`. Releases are
-  produced by the `release` workflow on `v*.*.*` tag push.
+- **Deploy target**: GitHub public repo. Consumption is `git fetch <url> vX.Y.Z` plus
+  `git checkout FETCH_HEAD -- openspec/schemas/<name>`, after a `git rm -r -q --ignore-unmatch` of that path on an
+  upgrade. Releases are produced by the manual `release` workflow, which
+  creates the tag itself.
 - **Versioning**: per-schema semver. Breaking changes to a schema's artifact DAG (renamed artifact id, reordered
   `requires`, removed field) bump the major; new artifacts or relaxed constraints bump the minor; doc and
   instruction-prose changes bump the patch.

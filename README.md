@@ -36,8 +36,8 @@ Every schema ships as a self-contained folder with a `schema.yaml`, a `README.md
 
 | Tool | Minimum version | Why |
 | --- | --- | --- |
-| [Node.js](https://nodejs.org/) | 20.x | Runs the OpenSpec CLI; CI runs on Node 20. |
-| [OpenSpec CLI](https://github.com/Fission-AI/OpenSpec) | 1.3.x | Drives proposals, applies, archives. Install with `npm install --global @fission-ai/openspec@latest`. |
+| [Node.js](https://nodejs.org/) | 22.20.0 | Runs the OpenSpec CLI when it is installed with npm. The `@fission-ai/openspec` 2.2.0 package declares `node >=22.20.0`. |
+| [OpenSpec CLI](https://github.com/Fission-AI/OpenSpec) | 2.2.0 | Drives proposals, applies, archives. Install it once per machine with `npm install --global @fission-ai/openspec@latest`, then run `openspec init --tools claude,opencode --scope global` once, which writes the OpenSpec skills to `~/.agents/skills/` for every project. |
 | Git | any recent | Schema install is a `git fetch` plus a `git checkout` of one directory. Tags pin a release. |
 
 Some schemas (notably [e2e-runbooks](./openspec/schemas/e2e-runbooks/)) work best when paired with the matching skill
@@ -52,43 +52,36 @@ Every schema in this repo lives at `openspec/schemas/<name>/`, the exact path it
 Install is a `git fetch` + `git checkout` from inside your project that writes only the schema's directory; nothing
 else in your tree is touched. Same pattern as agent-standards' selective checkout.
 
-Your consumer project must be a git repo and must have OpenSpec initialised (`openspec init`). Run from the project
-root, replacing `e2e-runbooks` with whichever schema you want and `v0.1.0` with the version to pin:
+Your consumer project must be a git repo with an `openspec/` folder. OpenSpec is set up per machine, not per
+project: the `openspec init --tools claude,opencode --scope global` from [Prerequisites](#prerequisites), run from
+the project root, also creates that folder when it is missing. List the agents you use in `--tools`. Run from the
+project root, replacing `e2e-runbooks` with whichever schema you want and `v0.2.1` with the version to pin.
+
+For an upgrade, first remove the installed copy, so a file the new release no longer has does not stay behind:
 
 ```bash
-git fetch --depth 1 https://github.com/Lukk17/openspec-schemas v0.1.0
+git rm -r -q --ignore-unmatch -- openspec/schemas/e2e-runbooks
 ```
+
+Fetch the release:
 
 ```bash
-git checkout FETCH_HEAD -- openspec/schemas/e2e-runbooks
+git fetch https://github.com/Lukk17/openspec-schemas v0.2.1
 ```
 
-The same two commands work in PowerShell. `git` is `git` on every platform.
-
-To install every schema, replace `openspec/schemas/e2e-runbooks` with `openspec/schemas`. To track `master` instead
-of a tag, replace `v0.1.0` with `master`. The files land in your working tree AND staged. Review with
-`git diff --staged` and commit when ready.
-
-If you'll be updating across releases, add the repo as a named remote once so future installs just re-run the two
-commands with the new tag:
-
-```bash
-git remote add openspec-schemas https://github.com/Lukk17/openspec-schemas
-```
-
-```bash
-git remote set-url --push openspec-schemas no_push
-```
-
-Then later upgrades:
-
-```bash
-git fetch --depth 1 openspec-schemas v0.2.0
-```
+Write the schema folder into your project:
 
 ```bash
 git checkout FETCH_HEAD -- openspec/schemas/e2e-runbooks
 ```
+
+The same commands work in PowerShell and in a Unix shell. The fetch takes no `--depth`, because a shallow fetch
+marks your own repository as shallow.
+
+To install every schema, replace `openspec/schemas/e2e-runbooks` with `openspec/schemas` in the checkout command. To
+track `master` instead of a tag, replace `v0.2.1` with `master`. The files land in your working tree AND staged.
+Review with `git diff --staged` and commit when ready. To upgrade later, run the three commands again with the new
+tag.
 
 Then either invoke the schema per-change:
 
@@ -96,10 +89,11 @@ Then either invoke the schema per-change:
 openspec new change "add-<capability>-test" --schema <schema-name>
 ```
 
-Or set it as the default in your project's `openspec/config.yaml`:
+Or set it as the default in your project's `openspec/config.yaml`. The key is `schema`. OpenSpec ignores a
+`default_schema` key:
 
 ```yaml
-default_schema: <schema-name>
+schema: <schema-name>
 ```
 
 ---
@@ -131,7 +125,7 @@ agent-standards selective checkout into the consumer project; the schema is inst
 
 | Schema | Skill (in `agent-standards`) | Subagent (in `agent-standards`) |
 | --- | --- | --- |
-| [e2e-runbooks](./openspec/schemas/e2e-runbooks/) | [`.agents/skills/e2e-runbooks/`](https://github.com/Lukk17/agent-standards/tree/master/.agents/skills/e2e-runbooks) | [`.claude/agents/e2e-runner.md`, `.opencode/agents/e2e-runner.md`](https://github.com/Lukk17/agent-standards) |
+| [e2e-runbooks](./openspec/schemas/e2e-runbooks/) | [`.agents/skills/e2e-runbooks/`](https://github.com/Lukk17/agent-standards/tree/master/.agents/skills/e2e-runbooks) | [e2e-runner](https://github.com/Lukk17/agent-standards/blob/master/subagents/e2e-runner.md), the `agent-e2e-runner` plugin in Claude Code |
 
 The `e2e-runbooks` skill and `e2e-runner` subagent both ship in agent-standards. Schemas and skills can be adopted
 independently; pairing them reduces the seams.

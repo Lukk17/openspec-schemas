@@ -46,10 +46,12 @@ Proposal stays in the change directory only. There is no `e2e/proposals/` mirror
 The methodology lives in three places that ship together via
 [Lukk17/agent-standards](https://github.com/Lukk17/agent-standards):
 
-- `.agents/skills/e2e-runbooks/SKILL.md` is the methodology source of truth.
-- `.claude/agents/e2e-runner.md` and `.opencode/agents/e2e-runner.md` are the runner subagent, the recommended
-  delegate when driving a sweep. It enforces the runner contract (Start/End UTC, Duration, tokens, Verdict) and the
-  dual-write into `e2e/testing/runs/`.
+- The `e2e-runbooks` skill is the methodology source of truth. Claude Code gets it as the `e2e-runbooks` plugin, and
+  every other agent as `e2e-runbooks/SKILL.md` in the skills folder the agent-standards import writes.
+- The `e2e-runner` subagent is the recommended delegate when driving a sweep. Claude Code gets it as the
+  `agent-e2e-runner` plugin, and every other agent as an `e2e-runner` file in the agents folder the import writes.
+  It enforces the runner contract (Start/End UTC, Duration, tokens, Verdict) and the dual-write into
+  `e2e/testing/runs/`.
 - This schema is the operational shape for OpenSpec users.
 
 When you edit one, audit the others in the same change. Drift between methodology, subagent behaviour, and schema
@@ -92,7 +94,7 @@ Field semantics (the agent-standards skill carries the authoritative definitions
 
 - `Mutates:` every backing-service resource the test writes to, deletes from, or invalidates. Name the store and
   the collection / table / bucket; add a partition (user id, tenant id) when the test only touches one. Read-only
-  probes do not count, write `none`.
+  probes do not count, so write `none`.
 - `Conflicts with:` tests this one cannot run alongside even when the `Mutates:` lists do not overlap. Typical
   entries: "any test that restarts the stack", "any test that talks to the license server". Leave blank if the only
   conflicts are obvious from `Mutates:` overlap.

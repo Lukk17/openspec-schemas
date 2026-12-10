@@ -16,7 +16,7 @@ concurrency:
 jobs:
   validate:
     name: Validate schemas with OpenSpec CLI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       # Anonymous checkout of the public repo, no GITHUB_TOKEN. This job only
@@ -33,12 +33,12 @@ jobs:
           git checkout -q FETCH_HEAD
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install OpenSpec CLI
-        run: npm install --global @fission-ai/openspec@latest
+        run: npm install --global @fission-ai/openspec@2.2.0
 
       - name: Print OpenSpec version
         run: openspec --version
@@ -51,7 +51,7 @@ jobs:
           echo "Found schemas:"
           echo "$schemas"
           if [ -z "$schemas" ]; then
-            echo "::error::No schema.yaml found at repo root (depth <= 2)"
+            echo "::error::No schema.yaml found under openspec/schemas (expected openspec/schemas/e2e-runbooks/schema.yaml)"
             exit 1
           fi
           {

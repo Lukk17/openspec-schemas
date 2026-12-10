@@ -19,6 +19,9 @@ Every `<N>-<capability>-test.md` file is the immutable spec for one test and use
 5. Expected. Observable-behaviour assertions verified after each step: HTTP status codes, response body shape
    and content, persisted state. NOT log substrings.
 6. Fixtures. Paths to local files the test reads.
+7. Concurrency. Three fields the sweep reads before it starts runners: `Mutates:` (the resources the test writes
+   to, deletes from or invalidates, or `none`), `Conflicts with:` (tests it cannot run alongside even when the
+   `Mutates:` lists do not overlap) and `Serial:` (`true` when the test must run alone, else `false`).
 
 Each spec has a matching `<N>-<capability>-tasks.template.md` in the `templates/` subdirectory, the checkbox
 template for a run. The runner never edits the spec or the template directly. Before starting a run, it copies the
@@ -40,6 +43,6 @@ criterion.
 
 ## Adding a new test
 
-If OpenSpec is set up, run `openspec new change "add-<capability>-test" --schema e2e-runbooks` (or `/opsx:propose`
-when `default_schema: e2e-runbooks` is configured). Otherwise hand-write the spec + tasks-template pair following the
-methodology in the companion skill.
+If OpenSpec is set up, run `openspec new change "add-<capability>-test" --schema e2e-runbooks` (or
+`/openspec-propose`, `$openspec-propose` in Codex, when `schema: e2e-runbooks` is set in `openspec/config.yaml`).
+Otherwise hand-write the spec + tasks-template pair following the methodology in the companion skill.
